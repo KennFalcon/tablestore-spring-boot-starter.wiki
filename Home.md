@@ -1,1 +1,1 @@
-Welcome to the tablestore-spring-boot-starter wiki!
+本wiki介绍了tablestore-spring-boot-starter的使用方式
