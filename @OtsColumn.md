@@ -1,78 +1,40 @@
 ### 说明
 
-```java
-import org.springframework.boot.autoconfigure.tablestore.utils.compress.NoCompress;
+该注解为字段级别注解，相关配置如下：
 
-import java.lang.annotation.*;
+| Field          | Data Type                            | Description                           |
+| :------------- | :----------------------------------- | :------------------------------------ |
+| primaryKey     | boolean(default false)		| 是否是主键				|
+| autoIncrease   | boolean(default false)		| 是否是自增（只有主键可自增）		|
+| name           | String				| 表格存储存储的字段名称			|
+| writable       | boolean(default true)		| 是否可写				|
+| readable       | boolean(default true)		| 是否可读				|
+| type           | OtsColumnType			| 存储到OTS中的类型			|
+| compress       | Class<?>(default NoCommpress.class)	| 压缩（默认不压缩），一般存放byte[]时设置	|
 
-@Target({ElementType.METHOD, ElementType.FIELD})
-@Retention(RetentionPolicy.RUNTIME)
-@Inherited
-@Documented
-public @interface OtsColumn {
-    /**
-     * 是否是主键
-     *
-     * @return
-     */
-    boolean primaryKey() default false;
+### OtsColumnType与OTS类型对应表
 
-    /**
-     * 是否是自增（只有主键可自增）
-     *
-     * @return
-     */
-    boolean autoIncrease() default false;
+| OtsColumnType  | PrimaryKeyType    | ColumnType  |
+| :------------- | :---------------- | :---------- |
+| STRING         | STRING            | STRING      |
+| INTEGER        | INTEGER           | INTEGER     |
+| BOOLEAN        | _**Not support**_ | BOOLEAN     |
+| DOUBLE         | _**Not support**_ | DOUBLE      |
+| BINARY         | BINARY            | BINARY      |
 
-    /**
-     * 表格存储存储的字段名称
-     *
-     * @return field name
-     */
-    String name() default "";
+### 若OtsColumnType为空时，字段类型对应表
 
-    /**
-     * 是否可写
-     *
-     * @return
-     */
-    boolean writable() default true;
+| Java Data Type      | PrimaryKeyType    | ColumnType  |
+| :------------------ | :---------------- | :---------- |
+| Short(short)        | INTEGER           | INTEGER     |
+| Integer(int)        | INTEGER           | INTEGER     |
+| Long(long)          | INTEGER           | INTEGER     |
+| Float(float)        | _**Not support**_ | DOUBLE      |
+| Double(double)      | _**Not support**_ | DOUBLE      |
+| Boolean(boolean)    | _**Not support**_ | BOOLEAN     |
+| String              | STRING            | STRING      |
+| Byte\[\](byte\[\])  | BINARY            | BINARY      |
 
-    /**
-     * 是否可读
-     *
-     * @return
-     */
-    boolean readable() default true;
-
-    /**
-     * 字段类型（默认字段本身类型）
-     *
-     * @return field class type
-     */
-    Class<?> clazz() default void.class;
-
-    /**
-     * 字段子类型（一般当为List时设置）
-     *
-     * @return element class type
-     */
-    Class<?> elementClazz() default void.class;
-
-    /**
-     * 字符集（默认utf-8），一般是byte[]转String或String转byte[]时设置
-     *
-     * @return element charset
-     */
-    String charset() default "utf-8";
-
-    /**
-     * 压缩（默认不压缩），一般存放byte[]时设置
-     *
-     * @return
-     */
-    Class<?> compress() default NoCompress.class;
-}
-```
+其他类型写入获取读取时，会先转为JSON，以STRING类型写入或读取OTS
 
 ### 样例
