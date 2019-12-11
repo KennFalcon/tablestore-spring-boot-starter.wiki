@@ -1,28 +1,11 @@
 ### 说明
-```java
-import java.lang.annotation.*;
 
-@Target(ElementType.TYPE)
-@Retention(RetentionPolicy.RUNTIME)
-@Inherited
-@Documented
-public @interface Table {
+该注解为类级别注解，相关配置如下：
 
-    /**
-     * 标注该对象映射的表名
-     *
-     * @return 该对象对应映射的表名
-     */
-    String name();
-
-    /**
-     * 标准该对象映射的索引名
-     *
-     * @return 该对象映射的索引名
-     */
-    String index() default "";
-}
-```
+| Field  | Data Type  | Description             |
+| :----- | :--------- | :---------------------- |
+| name   | String     | 标注该对象映射的表名	|
+| index  | String     | 标准该对象映射的索引名	|
 
 ### 使用样例
 ```java
